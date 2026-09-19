@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>첫차 도우미 — 신차 필수용품 3분 판정</title>
+<meta name="description" content="차급/주차환경/이미 있는 것 3개만 답하면 신차 필수용품과 안 사도 되는 것을 갈라드립니다. 가입 없음.">
+<link rel="canonical" href="https://REPLACE-DOMAIN/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="첫차 도우미 — 내 첫차, 뭐부터 사야 하죠?">
+<meta property="og:description" content="차급/주차환경/이미 있는 것 3개만 답하면 신차 필수용품과 안 사도 되는 것을 갈라드립니다.">
+<meta property="og:url" content="https://REPLACE-DOMAIN/">
+<meta name="robots" content="index,follow">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!-- GA4: GA_ID 확정 후(07-6) 아래 두 태그의 G-XXXXXXX를 실제 측정 ID로 교체하고 주석 해제
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXX');</script>
+-->
+<style>
+:root{--bg:#F5F4F0;--surface:#FFFFFF;--ink:#1C1F23;--muted:#5E646C;--line:#DDDBD4;--accent:#0F4C5C;--accent-soft:#E1EEF1;
+--buy:#0F4C5C;--buy-bg:#E1EEF1;--shop:#9A5B00;--shop-bg:#FBEEDA;--skip:#6B7078;--skip-bg:#ECEDEF;--check:#7A4A9E;--check-bg:#EFE6F7;--req:#A32D2D;--req-bg:#F8E3E3;
+--sans:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181C;--surface:#1E2227;--ink:#ECEBE6;--muted:#A3A8AF;--line:#33393F;--accent:#6FB6C6;--accent-soft:#1B3038;--buy:#6FB6C6;--buy-bg:#1B3038;--shop:#E0A24A;--shop-bg:#3A2B12;--skip:#A3A8AF;--skip-bg:#2A2F35;--check:#C3A0E3;--check-bg:#2E2340;--req:#E37272;--req-bg:#3B1F1F}}
+:root[data-theme="dark"]{--bg:#15181C;--surface:#1E2227;--ink:#ECEBE6;--muted:#A3A8AF;--line:#33393F;--accent:#6FB6C6;--accent-soft:#1B3038;--buy:#6FB6C6;--buy-bg:#1B3038;--shop:#E0A24A;--shop-bg:#3A2B12;--skip:#A3A8AF;--skip-bg:#2A2F35;--check:#C3A0E3;--check-bg:#2E2340;--req:#E37272;--req-bg:#3B1F1F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 48px;padding-inline:16px}
+header h1{font-size:24px;margin:0 0 4px;text-wrap:balance}
+header p{margin:0;color:var(--muted);font-size:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.step h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.step h2 .n{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.q{margin-bottom:14px}
+.q:last-child{margin-bottom:0}
+.q label.t{display:block;font-weight:500;margin-bottom:6px;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.opts button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.opts button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.cta{display:block;width:100%;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:13px;font:inherit;font-weight:700;font-size:15px;margin-top:14px;cursor:pointer}
+.cta[disabled]{opacity:.45;cursor:not-allowed}
+.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}
+.summary div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 4px;text-align:center}
+.summary b{display:block;font-family:var(--mono);font-size:18px}
+.summary span{font-size:11px;color:var(--muted)}
+.group{margin-top:18px}
+.group h3{font-size:13px;color:var(--muted);letter-spacing:.05em;margin:0 0 8px;text-transform:uppercase}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card:focus-visible{outline:2px solid var(--accent)}
+.card .l b{display:block;font-weight:700}
+.card .l span{font-size:12.5px;color:var(--muted)}
+.card .r{text-align:right;flex-shrink:0}
+.card .price{font-family:var(--mono);font-size:12px;color:var(--muted);display:block;margin-top:2px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:500;white-space:nowrap}
+.pill.online{background:var(--buy-bg);color:var(--buy)}.pill.offline{background:var(--shop-bg);color:var(--shop)}
+.pill.required{background:var(--req-bg);color:var(--req)}.pill.recommended{background:var(--accent-soft);color:var(--accent)}
+.pill.skip{background:var(--skip-bg);color:var(--skip)}.pill.check{background:var(--check-bg);color:var(--check)}.pill.pending{background:var(--skip-bg);color:var(--skip)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:10px;margin-top:14px;font-weight:700}
+.total .num{font-family:var(--mono);font-size:18px}
+.warn{background:var(--shop-bg);color:var(--shop);border-radius:8px;padding:9px 12px;font-size:13px;margin-top:10px}
+.stage2{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:12px 14px;background:var(--surface)}
+.stage2 summary{cursor:pointer;font-weight:500;font-size:14px}
+.disclosure{font-size:12px;color:var(--muted);text-align:center;margin-top:20px;padding:10px;border-top:1px solid var(--line)}
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions button{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:9px;font:inherit;font-size:13.5px;cursor:pointer}
+dialog{border:0;border-radius:14px 14px 0 0;padding:0;width:100%;max-width:560px;margin:auto auto 0;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.sheet{padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet .disc{font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.sheet h2{font-size:19px;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sheet .verdict{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+.block{border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:8px;font-size:14px}
+.block .k{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:3px}
+.block ul{margin:0;padding-left:18px}
+.sheet .cta{margin-top:10px;text-decoration:none;text-align:center}
+.sheet .close{width:100%;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:10px;font:inherit;margin-top:8px;cursor:pointer}
+.offline-note{background:var(--shop-bg);color:var(--shop);border-radius:8px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+.seo{margin-top:32px;font-size:14px;color:var(--muted)}
+.seo h2{font-size:16px;color:var(--ink);margin:18px 0 6px}
+.seo ul{padding-left:18px;margin:6px 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .12s}.card:active{transform:scale(.99)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>내 첫차, 뭐부터 사야 하죠?</h1>
+  <p>신차 출고 전후에 사야 할 것과 안 사도 되는 것을 3개만 답하면 갈라 드립니다. 가입 없음.</p>
+</header>
+
+<section class="step" id="stage1" aria-labelledby="s1h">
+  <h2 id="s1h"><span class="n">1단계</span>3개만 답하기</h2>
+  <div class="q">
+    <label class="t">차급</label>
+    <div class="opts" data-key="carClass" role="group">
+      <button type="button" data-v="light">경차</button><button type="button" data-v="small">소형</button><button type="button" data-v="mid">준중형/중형</button><button type="button" data-v="suv">SUV/RV</button>
+    </div>
+  </div>
+  <div class="q">
+    <label class="t">주로 주차하는 곳</label>
+    <div class="opts" data-key="park" role="group">
+      <button type="button" data-v="underground">지하 주차장</button><button type="button" data-v="outdoor">야외 지상</button><button type="button" data-v="mechanical">기계식</button><button type="button" data-v="street">노상</button>
+    </div>
+  </div>
+  <div class="q">
+    <label class="t">이미 있거나 딜러가 제공하는 것 (여러 개 선택)</label>
+    <div class="opts multi" data-key="have" role="group">
+      <button type="button" data-v="dashcam">블랙박스</button><button type="button" data-v="mats">매트</button><button type="button" data-v="tint">썬팅</button><button type="button" data-v="extinguisher">소화기</button><button type="button" data-v="carseat">카시트</button><button type="button" data-v="none">없음</button><button type="button" data-v="unknown">모름 / 딜러와 협의 전</button>
+    </div>
+    <div class="hint">"모름"을 고르면 해당 품목은 "출고 전 확인"으로 분류합니다.</div>
+  </div>
+  <button class="cta" id="go" disabled>결과 보기</button>
+</section>
+
+<section id="result" hidden aria-live="polite">
+  <div class="summary" id="summary"></div>
+  <div id="groups"></div>
+  <div class="total"><span>온라인 구매 합계 (상한)</span><span class="num" id="total">0원</span></div>
+  <div class="warn">썬팅, 코팅 같은 시공 항목은 위 합계에 없습니다. 출고 전 딜러와 먼저 얘기하세요.</div>
+
+  <div class="stage2" id="dealerCheck" hidden style="border-style:solid">
+    <b style="font-size:14px">출고 전 확인: 계약서에서 이 3개가 포함됐는지 보세요</b>
+    <ul style="margin:8px 0 0;padding-left:18px;font-size:14px">
+      <li>블랙박스 (포함이면 채널 수와 장착비 포함 여부)</li>
+      <li>매트 (기본 매트인지 서비스 매트인지)</li>
+      <li>썬팅 (포함이면 농도와 브랜드, 아니면 협상 항목)</li>
+    </ul>
+    <div class="hint">확인 후 1단계 "이미 있거나 딜러가 제공하는 것"을 다시 고르면 판정이 바뀝니다.</div>
+  </div>
+  <details class="stage2" id="stage2">
+    <summary>예산, 아이, 내비 사용 여부를 알려주면 4개 항목이 더 정확해집니다</summary>
+    <div class="q" style="margin-top:12px">
+      <label class="t">용품 예산 (시공 제외)</label>
+      <div class="opts" data-key="budget"><button type="button" data-v="30">30만 이하</button><button type="button" data-v="50">50만</button><button type="button" data-v="100">100만</button><button type="button" data-v="200">100만 초과</button></div>
+    </div>
+    <div class="q">
+      <label class="t">카시트가 필요한 나이의 아이가 타나요?</label>
+      <div class="opts" data-key="child"><button type="button" data-v="yes">예</button><button type="button" data-v="no">아니요</button></div>
+    </div>
+    <div class="q">
+      <label class="t">CarPlay / Android Auto / 순정 내비를 쓰나요?</label>
+      <div class="opts" data-key="carplay"><button type="button" data-v="yes">예, 쓴다</button><button type="button" data-v="no">아니요, 휴대폰 내비</button></div>
+    </div>
+    <div class="q">
+      <label class="t">세차는?</label>
+      <div class="opts" data-key="selfwash"><button type="button" data-v="self">직접 한다</button><button type="button" data-v="paid">맡긴다 / 자동세차</button></div>
+    </div>
+  </details>
+
+  <div class="actions">
+    <button type="button" id="share" hidden>결과 링크 복사</button>
+    <button type="button" id="reset">처음부터</button>
+  </div>
+  <div class="disclosure">이 페이지는 쿠팡파트너스 활동의 일환으로, 이에 따른 수수료를 제공받습니다. 시공 항목에는 링크가 없습니다.</div>
+</section>
+
+<section class="seo">
+  <h2>신차 필수용품, 뭐가 진짜 필수인가</h2>
+  <p>첫차 준비물은 블로그마다 다릅니다. 이 페이지는 주차 환경과 이미 가진 것에 따라 블랙박스, 카매트, 차량용 소화기, 휴대폰 거치대, 도어가드 같은 온라인 구매 품목과 썬팅, 유리막 코팅, PPF 같은 시공 항목을 나눠서 보여줍니다. 시공 항목은 온라인에서 사는 것이 아니라 출고 전 딜러와 협의하거나 전문점에서 하는 것이라 여기서 링크를 걸지 않습니다.</p>
+  <h2>신차 출고 후 할일 순서</h2>
+  <ol style="padding-left:18px;margin:6px 0">
+    <li>계약 후: 딜러 서비스 품목(블랙박스, 매트, 썬팅) 계약서 확인. 보험은 등록 전에 가입.</li>
+    <li>출고 전: 썬팅 협상 마무리. 온라인 용품은 출고일에 맞춰 주문.</li>
+    <li>출고 당일: 외관/내장 검수, 소화기 비치 여부 확인, 블랙박스 장착.</li>
+    <li>출고 후 1개월: 제조사/차종별 초기점검 일정 확인(매뉴얼 또는 서비스센터). 취득세와 등록 서류 보관.</li>
+  </ol>
+  <h2>이 도구가 판정하는 12품목</h2>
+  <ul><li><b>블랙박스 2채널</b> (온라인) — 기존 블랙박스가 없으면 필수</li><li><b>차량용 소화기</b> (온라인) — 출고 차량의 승차정원과 비치 여부 확인. 5인승 이상이면 비치 의무</li><li><b>카매트 세트</b> (온라인) — 순정 매트가 없거나 딜러 제공이 아니면 필수</li><li><b>휴대폰 거치대</b> (온라인) — 휴대폰 내비 사용자만</li><li><b>도어가드</b> (온라인) — 문콕 방지, 권장</li><li><b>세차용품 기본 세트</b> (온라인) — 직접 세차하는 경우만</li><li><b>트렁크 정리함 / 비상용품</b> (온라인) — 삼각대, 점프선 확인 겸</li><li><b>카시트</b> (온라인) — 카시트 필요 연령 아동 동승 시 필수</li><li><b>썬팅</b> (시공) — 출고 전 딜러 협상 항목, 온라인 구매 아님</li><li><b>유리막 코팅</b> (시공) — 예산 여유 시 선택</li><li><b>생활보호 PPF</b> (시공) — 부분 보호, 전면 PPF와 다름</li><li><b>언더코팅</b> (시공) — 첫차 초기 필수 아님</li></ul>
+  <h2>자주 빠뜨리는 것</h2>
+  <ul>
+    <li>차량용 소화기: 5인승 이상 승용차는 신규 등록 시 비치 의무 (2024년 12월 시행). 차량에 이미 있는지 먼저 확인.</li>
+    <li>딜러 서비스 품목: 매트, 블랙박스, 썬팅은 계약 조건에 포함되는 경우가 있습니다. 사기 전에 계약서를 보세요.</li>
+    <li>새차 출고 후 할일 중 용품 구매는 마지막입니다. 검수, 보험, 등록이 먼저입니다.</li>
+  </ul>
+</section>
+</div>
+
+<dialog id="sheet"><div class="sheet" id="sheetBody"></div></dialog>
+
+<script>
+// ---- CONFIG (배포 전 채울 것 — 07-6 단계, 검증 게이트 통과 후에만) ----
+const GA_ID = "";
+const SHARE_ENABLED = false;   // 검색 단일 채널 실험 중에는 공유 기능 비활성 (F4 보류)
+const AFF = {                     // 쿠팡파트너스 링크. 비어 있으면 CTA 비활성(fail-closed)
+  dashcam:"", extinguisher:"", mats:"", mount:"", doorguard:"", washkit:"", trunk:"", carseat:""
+};
+function track(ev, p){ try{ if(GA_ID && window.gtag) gtag('event', ev, p||{}); }catch(e){} }
+
+// ---- ITEMS ----
+const ITEMS = [
+ {id:"dashcam", name:"블랙박스 2채널", ch:"online", min:150000, max:300000, q:"블랙박스 2채널",
+  why:"신차에 기존 블랙박스가 없으면 사고와 주차 중 접촉 기록 수단이 없습니다.",
+  pick:["주차모드 저전압 차단 기능","전후방 녹화 화질 확인","상시전원 배선 포함 여부"],
+  install:"자가장착 또는 출장장착(별도 3~5만원, 비공식)", note:{outdoor:"야외 주차라 주차녹화 기능을 우선 보세요.",mechanical:"기계식 주차라 접촉 위험이 있어 주차녹화를 우선 보세요.",street:"노상 주차라 주차녹화를 우선 보세요."}},
+ {id:"extinguisher", name:"차량용 소화기", ch:"online", min:10000, max:30000, q:"차량용 소화기 KFI",
+  why:"5인승 이상 승용자동차는 차량용 소화기 비치 대상입니다(법제처 확인). 출고 차량의 승차정원과 이미 비치됐는지 먼저 확인하세요.",
+  pick:["'자동차 겸용' 표시가 있는 KFI 인증 제품","0.7kg급 이상","고정 브래킷 포함"], install:"운전석 근처 손 닿는 곳에 고정"},
+ {id:"mats", name:"카매트 세트", ch:"online", min:30000, max:60000, q:"차종별 카매트 세트",
+  why:"순정 기본 매트가 없거나 얇은 경우 오염 방어가 안 됩니다. 딜러 제공분이 있으면 사지 마세요.",
+  pick:["차종 전용 커스텀 형태","6D/코일 중 청소 방식에 맞는 것","운전석 고정 후크 대응"], install:"깔기만 하면 됨"},
+ {id:"mount", name:"휴대폰 거치대", ch:"online", min:10000, max:20000, q:"차량용 휴대폰 거치대",
+  why:"휴대폰 내비를 쓴다면 필요합니다. CarPlay/Android Auto/순정 내비를 쓰면 불필요합니다.",
+  pick:["송풍구/대시보드 중 차량 구조에 맞는 것","무선충전 겸용 여부","여름 고온 대응"], install:"부착"},
+ {id:"doorguard", name:"도어가드", ch:"online", min:10000, max:20000, q:"도어가드 신차",
+  why:"문콕 방지. 주차 환경과 무관하게 옆 차 간격이 좁은 곳에서 유용합니다.",
+  pick:["투명 vs 컬러","접착식 잔여물 여부","도어 엣지 두께에 맞는 규격"], install:"부착"},
+ {id:"washkit", name:"세차용품 기본 세트", ch:"online", min:20000, max:30000, q:"세차용품 세트 입문",
+  why:"직접 세차할 때만 필요합니다. 세차장이나 손세차를 맡기면 불필요합니다.",
+  pick:["카샴푸, 미트, 드라잉타월 3종이면 충분","왁스/코팅제는 나중에"], install:"—"},
+ {id:"trunk", name:"트렁크 정리함 / 비상용품", ch:"online", min:10000, max:30000, q:"트렁크 정리함 삼각대",
+  why:"삼각대, 점프선, 견인고리 위치 확인은 첫차에서 자주 빠집니다.",
+  pick:["접이식 정리함","LED 삼각대 또는 안전삼각대","점프스타터는 선택"], install:"—"},
+ {id:"carseat", name:"카시트", ch:"online", min:150000, max:400000, q:"카시트",
+  why:"카시트 필요 연령의 아이가 타면 필수입니다. 이미 있으면 ISOFIX 호환만 확인.",
+  pick:["ISOFIX 호환","연령/체중 구간","회전형 여부"], install:"ISOFIX 앵커 확인 후 장착"},
+ {id:"tint", name:"썬팅", ch:"offline", min:300000, max:800000,
+  why:"온라인 구매 품목이 아닙니다. 출고 전 딜러 서비스에 포함되는지 먼저 확인하고, 아니면 전문점 시공입니다.",
+  pick:["가시광선 투과율(전면 규정 확인)","열차단율","보증 기간"], install:"전문점 시공"},
+ {id:"glass", name:"유리막 코팅", ch:"offline", min:200000, max:1400000,
+  why:"예산 여유가 있을 때의 선택 항목입니다. 50만원 이하 예산이면 후순위입니다.",
+  pick:["시공 업체 보증","유지관리 조건"], install:"전문점 시공"},
+ {id:"ppf", name:"생활보호 PPF", ch:"offline", min:150000, max:200000,
+  why:"도어 엣지, 트렁크 리드 등 생활 기스 부위만 보호하는 부분 PPF입니다. 전면 PPF(150만원 이상)와 다릅니다.",
+  pick:["부위 범위","필름 두께","보증"], install:"전문점 시공"},
+ {id:"under", name:"언더코팅", ch:"offline", min:0, max:0,
+  why:"첫차 초기 필수 항목이 아닙니다. 정보만 제공합니다.", pick:[], install:"전문점 시공"}
+];
+
+// ---- STATE ----
+const S = {carClass:null, park:null, have:new Set(), budget:null, child:null, carplay:null, selfwash:null};
+try{ const saved=JSON.parse(localStorage.getItem('fc_state')||'null'); if(saved){Object.assign(S,saved); S.have=new Set(saved.have||[]);} }catch(e){}
+(function fromUrl(){ try{ const u=new URLSearchParams(location.search); if(u.get('c')){S.carClass=u.get('c');S.park=u.get('p');S.have=new Set((u.get('h')||'').split(',').filter(Boolean));S.budget=u.get('b')||null;S.child=u.get('k')||null;S.carplay=u.get('n')||null;S.selfwash=u.get('w')||null;} }catch(e){} })();
+function save(){ try{ localStorage.setItem('fc_state', JSON.stringify({...S, have:[...S.have]})); }catch(e){} }
+
+// ---- RULES ----
+function verdict(it){
+  const has=k=>S.have.has(k), unk=S.have.has('unknown');
+  const V=(v,note)=>({v,note});
+  switch(it.id){
+    case 'dashcam': if(has('dashcam')) return V('skip','이미 있음'); if(unk) return V('check','딜러 서비스 포함 여부 확인'); return V('required', it.note[S.park]||'기존 블랙박스 없음');
+    case 'extinguisher': if(has('extinguisher')) return V('skip','이미 비치'); return V('check','승차정원과 기존 비치 여부 확인. 5인승 이상이면 비치 의무');
+    case 'mats': if(has('mats')) return V('skip','딜러 제공 또는 보유'); if(unk) return V('check','딜러 서비스 포함 여부 확인'); return V('required','현재 매트 없음');
+    case 'mount': if(S.carplay==='yes') return V('skip','CarPlay/순정 내비 사용'); if(S.carplay==='no') return V('recommended','휴대폰 내비 사용'); return V('pending','내비 사용 여부 입력 시 결정');
+    case 'doorguard': return V('recommended','문콕 방지, 전 조건 권장');
+    case 'washkit': if(S.selfwash==='self') return V('recommended','직접 세차'); if(S.selfwash==='paid') return V('skip','세차 맡김'); return V('pending','세차 방식 입력 시 결정');
+    case 'trunk': return V('recommended','비상용품 위치 확인 겸');
+    case 'carseat': if(S.child==='no') return V('skip','아동 동승 없음'); if(S.child==='yes') return has('carseat')?V('skip','이미 있음'):V('required','카시트 필요 연령 아동 동승'); return V('pending','아동 동승 여부 입력 시 결정');
+    case 'tint': if(has('tint')) return V('skip','딜러 제공 또는 보유'); if(unk) return V('check','딜러 서비스 포함 여부 확인'); return V('recommended','출고 전 딜러 협상');
+    case 'glass': case 'ppf': if(!S.budget) return V('pending','예산 입력 시 결정'); if(+S.budget<=50) return V('skip','예산 50만 이하, 후순위'); return V('recommended','예산 여유 시 선택');
+    case 'under': return V('skip','첫차 초기 필수 아님');
+  }
+}
+const LABEL={required:'필수',recommended:'권장',check:'출고 전 확인',skip:'불필요',pending:'입력 필요'};
+const ORDER=['required','recommended','check','pending','skip'];
+const won=n=>n.toLocaleString('ko-KR')+'원';
+
+function render(){
+  const res=ITEMS.map(it=>({it,...verdict(it)}));
+  const cnt={required:0,recommended:0,check:0,skip:0,pending:0}; res.forEach(r=>cnt[r.v]++);
+  document.getElementById('summary').innerHTML=['required','recommended','check','pending','skip'].map(k=>`<div><b>${cnt[k]}</b><span>${LABEL[k]}</span></div>`).join('');
+  const g=document.getElementById('groups'); g.innerHTML='';
+  ORDER.forEach(k=>{ const rows=res.filter(r=>r.v===k); if(!rows.length) return;
+    const sec=document.createElement('div'); sec.className='group'; sec.innerHTML=`<h3>${LABEL[k]} ${rows.length}</h3>`;
+    rows.forEach(r=>{ const c=document.createElement('div'); c.className='card'; c.tabIndex=0; c.setAttribute('role','button'); c.dataset.id=r.it.id;
+      const price=r.it.max?`${(r.it.min/10000)}~${(r.it.max/10000)}만원`:'';
+      c.innerHTML=`<div class="l"><b>${r.it.name}</b><span>${r.note}</span></div><div class="r"><span class="pill ${r.it.ch}">${r.it.ch==='online'?'온라인':'시공'}</span><span class="price">${price}</span></div>`;
+      c.addEventListener('click',()=>openSheet(r)); c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSheet(r);}});
+      sec.appendChild(c); });
+    g.appendChild(sec); });
+  const total=res.filter(r=>r.it.ch==='online'&&(r.v==='required'||r.v==='recommended')).reduce((a,r)=>a+r.it.max,0);
+  document.getElementById('total').textContent=won(total);
+  document.getElementById('dealerCheck').hidden=!S.have.has('unknown');
+  document.getElementById('result').hidden=false; save();
+}
+
+function openSheet(r){
+  const it=r.it, online=it.ch==='online';
+  const url=online?(AFF[it.id]||null):null;   // fail-closed: 파트너스 링크 없으면 CTA 비활성
+  document.getElementById('sheetBody').innerHTML=`
+    ${online?'<div class="disc">쿠팡 구매 시 이 사이트가 수수료를 받을 수 있습니다.</div>':''}
+    <h2>${it.name}<span class="pill ${r.v}">${LABEL[r.v]}</span></h2>
+    <div class="verdict">${r.note} · ${online?'온라인 구매':'오프라인 시공'}${it.max?` · ${won(it.min)} ~ ${won(it.max)} (비공식)`:''}</div>
+    <div class="block"><span class="k">왜</span>${it.why}</div>
+    ${it.pick.length?`<div class="block"><span class="k">고르는 기준</span><ul>${it.pick.map(p=>`<li>${p}</li>`).join('')}</ul></div>`:''}
+    <div class="block"><span class="k">장착</span>${it.install}</div>
+    ${online?(url?`<a class="cta" href="${url}" target="_blank" rel="noopener sponsored" data-aff="${it.id}">쿠팡에서 비교하기</a>`:`<button class="cta" disabled>구매 링크 준비 중</button>`):`<div class="offline-note">여기서 사지 마세요. 출고 전 딜러 협상 또는 전문점 견적 항목입니다. 링크 없음.</div>`}
+    <button type="button" class="close">닫기</button>`;
+  const d=document.getElementById('sheet'); d.showModal(); track('card_open',{item:it.id,verdict:r.v});
+  d.querySelector('.close').onclick=()=>d.close();
+  const a=d.querySelector('[data-aff]'); if(a) a.addEventListener('click',()=>track('affiliate_click',{item:it.id}));
+}
+
+// ---- INPUT WIRING ----
+document.querySelectorAll('.opts').forEach(grp=>{
+  const key=grp.dataset.key, multi=grp.classList.contains('multi');
+  const sync=()=>grp.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', multi? S.have.has(b.dataset.v):S[key]===b.dataset.v));
+  grp.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    const v=b.dataset.v;
+    if(multi){ if(v==='none'||v==='unknown'){ S.have=S.have.has(v)?new Set():new Set([v]); } else { S.have.delete('none'); S.have.delete('unknown'); S.have.has(v)?S.have.delete(v):S.have.add(v); } }
+    else S[key]=v;
+    sync(); save();
+    if(key==='carClass'||key==='park'||key==='have'){ document.getElementById('go').disabled=!(S.carClass&&S.park&&S.have.size); }
+    else { render(); track('stage2_answer',{key,v}); }
+  }));
+  sync();
+});
+document.getElementById('go').disabled=!(S.carClass&&S.park&&S.have.size);
+let s1fired=false;
+document.getElementById('go').addEventListener('click',()=>{ render(); if(!s1fired){ s1fired=true; track('stage1_complete',{carClass:S.carClass,park:S.park}); } document.getElementById('result').scrollIntoView({behavior:'smooth'}); });
+document.getElementById('stage2').addEventListener('toggle',e=>{ if(e.target.open) track('stage2_open'); });
+document.getElementById('share').addEventListener('click',async()=>{
+  const u=new URL(location.href.split('?')[0]); u.searchParams.set('c',S.carClass); u.searchParams.set('p',S.park); u.searchParams.set('h',[...S.have].join(',')); if(S.budget)u.searchParams.set('b',S.budget); if(S.child)u.searchParams.set('k',S.child); if(S.carplay)u.searchParams.set('n',S.carplay); if(S.selfwash)u.searchParams.set('w',S.selfwash);
+  try{ await navigator.clipboard.writeText(u.toString()); document.getElementById('share').textContent='복사됨'; track('share_copy'); }catch(e){ prompt('링크', u.toString()); }
+});
+document.getElementById('reset').addEventListener('click',()=>{ try{localStorage.removeItem('fc_state');}catch(e){} location.href=location.pathname; });
+if(SHARE_ENABLED) document.getElementById('share').hidden=false;
+if(S.carClass&&S.park&&S.have.size) render();
+</script>
+</body>
+</html>
