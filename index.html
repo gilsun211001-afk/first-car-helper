@@ -175,7 +175,14 @@ header p{margin:0;color:var(--muted);font-size:14px}
 const GA_ID = "";
 // 쿠팡파트너스 링크를 넣으면 그 링크로, 비어 있으면 쿠팡 검색 결과(수수료 없음)로 연결
 const AFF = {
-  dashcam:"", extinguisher:"", mats:"", mount:"", doorguard:"", washkit:"", trunk:"", carseat:""
+  dashcam:"https://link.coupang.com/a/hr6nLRCK1Q",
+  extinguisher:"https://link.coupang.com/a/hr6oSiSYPQ",
+  mats:"https://link.coupang.com/a/hr6p9PZ7im",
+  mount:"https://link.coupang.com/a/hr6qaWwag8",
+  doorguard:"https://link.coupang.com/a/hr6qcrf3ZI",
+  washkit:"https://link.coupang.com/a/hr6qdSmj1g",
+  trunk:"https://link.coupang.com/a/hr6qeLOO04",
+  carseat:"https://link.coupang.com/a/hr6qgwfAHI"
 };
 function track(ev, p){ try{ if(GA_ID && window.gtag) gtag('event', ev, p||{}); }catch(e){} }
 const searchUrl = q => 'https://www.coupang.com/np/search?q=' + encodeURIComponent(q);
