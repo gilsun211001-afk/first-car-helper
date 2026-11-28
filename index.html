@@ -270,7 +270,7 @@ function cardHtml(r){
   const it=r.it, online=it.ch==='online';
   const detail=`<details><summary>왜 필요한지, 고르는 기준</summary><p>${it.why}</p>${it.pick.length?`<span class="k">고르는 기준</span><ul>${it.pick.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}<span class="k">장착</span>${it.install}</details>`;
   const btn=online
-    ? `<a class="buy" href="${buyUrl(it)}" target="_blank" rel="noopener${isAff(it)?' sponsored':''}" data-buy="${it.id}">쿠팡에서 가격 비교하기 ↗</a>${isAff(it)?'<div class="affnote">제휴 링크: 구매 시 이 사이트가 수수료를 받을 수 있습니다</div>':''}`
+    ? `<a class="buy" href="${buyUrl(it)}" target="_blank" rel="noopener${isAff(it)?' sponsored':''}" data-buy="${it.id}">쿠팡에서 가격 비교하기 ↗</a>${isAff(it)?'<div class="affnote">제휴 링크: 구매 시 이 사이트가 일정액의 수수료를 받습니다</div>':''}`
     : `<div class="nolink">구매 링크 없음. 출고 전 딜러에게 먼저 묻고, 아니면 전문점 견적을 받으세요.</div>`;
   return `<div class="card"><div class="top"><div><b>${it.name}</b><span class="note">${r.note}</span></div><span class="price">${man(it)}</span></div>${detail}${btn}</div>`;
 }
